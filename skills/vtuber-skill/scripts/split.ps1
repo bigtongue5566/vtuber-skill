@@ -24,9 +24,13 @@ foreach($part in $parts){
  Add-PhotoStep layer.select @{name=$part.source}
  Add-PhotoStep select.lasso $mask
  if($part.overlap -gt 0){Add-PhotoStep select.modify.expand @{radius=[int]$part.overlap}}
+ if($part.feather -and !$part.keepBase){throw 'Feathered overlays require keepBase'}
+ if($part.keepBase -and $part.fill){throw 'Choose keepBase or fill'}
+ if($part.feather -gt 0){Add-PhotoStep select.modify.feather @{radius=[int]$part.feather}}
  Add-PhotoStep layer.new.layerViaCopy @{}
  Add-PhotoStep layer.setProps @{name=$part.name}
  Add-PhotoStep select.deselect @{}
+ if($part.keepBase){continue}
  Add-PhotoStep layer.select @{name=$part.source}
  Add-PhotoStep select.lasso $mask
  if ($part.fill) {
