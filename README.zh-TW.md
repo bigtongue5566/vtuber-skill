@@ -4,20 +4,17 @@
 
 從角色立繪、分層 PSD 或文字設定開始，製作或升級 **VTube Studio** 用的 Live2D V皮。這個 Agent Skill 會引導 AI 助手補畫遮擋區域、拆件、綁定與驗收。你可以指定哪些部位要獨立活動。
 
-## 試用四款 V皮
+## V 皮動態預覽
 
 ![Nami 鯨魚娘 · Jade 龍娘 · Aster 大小姐 · Mira 貓娘](examples/quartet.webp)
 
-| DeepSeek | ChatGPT | Claude | Gemini |
+| [03 DeepSeek](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/03_DeepSeek%E5%A8%98_%E9%B2%B8%E9%B1%BC%E5%A8%98) | [02 ChatGPT](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98) | [11 Claude](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/11_Claude%E5%A8%98_Anthropic) | [10 Gemini](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/10_Gemini%E5%A8%98) |
 | :---: | :---: | :---: | :---: |
 | Nami 鯨魚娘 | Jade 龍娘 | Aster 大小姐 | Mira 貓娘 |
-| [下載 ZIP](https://raw.githubusercontent.com/bigtongue5566/live2D-creator/main/examples/Nami-VTS.zip) | [下載 ZIP](https://raw.githubusercontent.com/bigtongue5566/live2D-creator/main/examples/Jade-VTS.zip) | [下載 ZIP](https://raw.githubusercontent.com/bigtongue5566/live2D-creator/main/examples/Aster-VTS.zip) | [下載 ZIP](https://raw.githubusercontent.com/bigtongue5566/live2D-creator/main/examples/Mira-VTS.zip) |
 
-這四款非官方原創角色的 AI 擬人化主題靈感來自 [ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets)。下圖以預設的追蹤參數驅動匯出的模型，呈現眨眼、轉頭和說話的效果。
+參考圖片來自 [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets)，原畫由 [ZipZipPipe](https://space.bilibili.com/4168597) 繪製，鯨魚娘原型由上善無形設計。
 
-解壓縮後，把角色資料夾直接放進 `VTube Studio_Data/StreamingAssets/Live2DModels/`。以 Nami 為例，確認檔案位於 `Live2DModels/Nami/Nami.model3.json`，再到 VTube Studio 選取角色。
-
-按 `1`–`7` 切換表情，`8` 清除表情，`9` 點頭，`0` 搖頭。表情會在 4 秒後自動解除。每款示範模型都有 15 個網格，已用 Cubism Core 檢查並核對封裝內容。攝影機追蹤與實際按鍵反應仍待在 VTube Studio 內測試。
+動圖中的四款非官方角色使用另外繪製的立繪，以預設參數示範眨眼、轉頭和說話。
 
 ## 安裝
 

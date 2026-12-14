@@ -4,20 +4,17 @@
 
 キャラクターの立ち絵、レイヤー分け済みの PSD、または文章で書いた設定から、**VTube Studio** 用の Live2D モデルを制作・改修するための Agent Skill です。AI アシスタントが、隠れた部分の描き足しからパーツ分け、モデリング、動作確認までをサポートします。個別に動かしたいパーツも指定できます。
 
-## 4 つのモデルを試す
+## モデルの動作プレビュー
 
 ![クジラ娘の Nami · 龍娘の Jade · お嬢様の Aster · 猫娘の Mira](examples/quartet.webp)
 
-| DeepSeek | ChatGPT | Claude | Gemini |
+| [03 DeepSeek](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/03_DeepSeek%E5%A8%98_%E9%B2%B8%E9%B1%BC%E5%A8%98) | [02 ChatGPT](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98) | [11 Claude](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/11_Claude%E5%A8%98_Anthropic) | [10 Gemini](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/10_Gemini%E5%A8%98) |
 | :---: | :---: | :---: | :---: |
 | クジラ娘の Nami | 龍娘の Jade | お嬢様の Aster | 猫娘の Mira |
-| [ZIP を入手](https://raw.githubusercontent.com/bigtongue5566/live2D-creator/main/examples/Nami-VTS.zip) | [ZIP を入手](https://raw.githubusercontent.com/bigtongue5566/live2D-creator/main/examples/Jade-VTS.zip) | [ZIP を入手](https://raw.githubusercontent.com/bigtongue5566/live2D-creator/main/examples/Aster-VTS.zip) | [ZIP を入手](https://raw.githubusercontent.com/bigtongue5566/live2D-creator/main/examples/Mira-VTS.zip) |
 
-[ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) の AI 擬人化という発想から生まれた、非公式のオリジナルキャラクターです。下のアニメーションでは、書き出したモデルにスクリプトで追跡値を与え、まばたきや顔の向き、口の動きを再現しています。
+参考画像は [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) に収録されています。原画は [ZipZipPipe](https://space.bilibili.com/4168597) 氏、クジラ娘の原案は上善無形氏です。
 
-ZIP を展開し、キャラクターのフォルダーを `VTube Studio_Data/StreamingAssets/Live2DModels/` の直下に置きます。Nami の場合は `Live2DModels/Nami/Nami.model3.json` があることを確認し、VTube Studio でモデルを選びます。
-
-`1`～`7` で表情を切り替え、`8` で解除します。`9` でうなずき、`0` で首を横に振ります。表情は 4 秒後に自動で解除されます。各モデルは 15 個のメッシュで構成され、Cubism Core での動作と ZIP の内容を確認済みです。VTube Studio でのカメラ追跡とキー入力は未検証です。
+このプレビューでは、別途描き起こした非公式キャラクター 4 体にスクリプトで数値を入力し、まばたきや顔の向き、口の動きを再現しています。
 
 ## インストール
 

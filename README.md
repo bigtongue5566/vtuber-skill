@@ -4,20 +4,17 @@
 
 Create or upgrade a Live2D avatar for **VTube Studio** from a character illustration, a layered PSD, or a written concept. This Agent Skill guides an assistant through drawing missing details, separating parts, rigging, and testing. You choose which parts should move independently.
 
-## Try the four avatars
+## Animated preview
 
 ![Nami the whale girl · Jade the dragon girl · Lady Aster · Mira the catgirl](examples/quartet.webp)
 
-| DeepSeek | ChatGPT | Claude | Gemini |
+| [03 DeepSeek](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/03_DeepSeek%E5%A8%98_%E9%B2%B8%E9%B1%BC%E5%A8%98) | [02 ChatGPT](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98) | [11 Claude](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/11_Claude%E5%A8%98_Anthropic) | [10 Gemini](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/10_Gemini%E5%A8%98) |
 | :---: | :---: | :---: | :---: |
 | Nami the whale girl | Jade the dragon girl | Lady Aster | Mira the catgirl |
-| [Download ZIP](https://raw.githubusercontent.com/bigtongue5566/live2D-creator/main/examples/Nami-VTS.zip) | [Download ZIP](https://raw.githubusercontent.com/bigtongue5566/live2D-creator/main/examples/Jade-VTS.zip) | [Download ZIP](https://raw.githubusercontent.com/bigtongue5566/live2D-creator/main/examples/Aster-VTS.zip) | [Download ZIP](https://raw.githubusercontent.com/bigtongue5566/live2D-creator/main/examples/Mira-VTS.zip) |
 
-Four original, unofficial designs inspired by the AI personification theme of [ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets). The animation uses the exported models with scripted tracking inputs.
+Reference images from [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) · Artwork by [ZipZipPipe](https://space.bilibili.com/4168597) · Original whale character by 上善無形
 
-Extract one ZIP and place the character folder directly under `VTube Studio_Data/StreamingAssets/Live2DModels/`. For example, Nami’s model file should be at `Live2DModels/Nami/Nami.model3.json`. Select the character in VTube Studio.
-
-Use `1`–`7` for expressions, `8` to clear them, `9` to nod, and `0` to shake the head. Expressions clear after four seconds. These sample rigs have 15 meshes each. We checked them with Cubism Core and verified the package contents. Live camera tracking and keyboard input still need testing in VTube Studio.
+These four unofficial avatars use original artwork. The preview shows blinks, head turns, and speech driven by scripted inputs.
 
 ## Install
 
