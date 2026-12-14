@@ -1,9 +1,9 @@
 ---
-name: vtuber-skill
+name: live2d-creator
 description: 從使用者提供的角色立繪、分層 PSD 或文字設定製作與升級 Live2D V皮。用於 VTuber 拆件補畫、PhotoCraft、PSD2Live、表情與物理綁定、VTube Studio 快捷鍵和模型交付。可選擇細緻程度，支援 ChatGPT、Gemini 生圖或使用者指定的替代工具。
 ---
 
-# 製作 Live2D V皮
+# live2D-creator
 
 使用使用者的語言。接續已有的素材和進度。先判斷要做新模型、改現有模型，或只處理某個環節。若目標是可載入的 V皮，在具備工具時一路完成匯出、驗收和交付。
 

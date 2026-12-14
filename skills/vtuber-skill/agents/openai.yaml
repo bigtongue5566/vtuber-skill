@@ -1,4 +1,0 @@
-interface:
-  display_name: "Live2D V皮製作"
-  short_description: "從自備立繪或文字生圖開始，選擇拆件細緻度並製作 VTube Studio 模型"
-  default_prompt: "請用 $vtuber-skill 幫我製作 VTube Studio 模型，先確認立繪來源和細緻度。"

@@ -1,35 +1,59 @@
-# VTuber Skill ｜ 從立繪製作 Live2D V皮
+# live2D-creator
 
-提供立繪、分層 PSD，或描述想要的角色。這個 Skill 協助 AI 助手規劃拆件、補圖、綁定和驗收，並附上 PhotoCraft 拆件、PSD2Live 初版匯出及 VTube Studio 打包工具。
+**English** · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-## 開始使用
+Create or upgrade a Live2D avatar for **VTube Studio** from a character illustration, a layered PSD, or a written concept. This Agent Skill guides an assistant through drawing missing details, separating parts, rigging, and testing. You choose which parts should move independently.
 
-下載本儲存庫並解壓，將 [skills/vtuber-skill](skills/vtuber-skill) 整個子資料夾複製到支援 Agent Skills 的工具所指定的技能目錄。保留子資料夾名稱和內部結構。
+## Try the four avatars
 
-使用 Codex 時，個人安裝後應看到 `~/.agents/skills/vtuber-skill/SKILL.md`。只給單一專案使用時放在該專案的 `.agents/skills/vtuber-skill/SKILL.md`。開啟新工作階段後可輸入以下任一範例。
+![Nami the whale girl · Jade the dragon girl · Lady Aster · Mira the catgirl](examples/quartet.webp)
 
-> $vtuber-skill 用我上傳的立繪做標準版 V皮，保留眼鏡和原來的膚色。
+| DeepSeek | ChatGPT | Claude | Gemini |
+| :---: | :---: | :---: | :---: |
+| Nami the whale girl | Jade the dragon girl | Lady Aster | Mira the catgirl |
+| [Download ZIP](https://raw.githubusercontent.com/bigtongue5566/live2D-creator/main/examples/Nami-VTS.zip) | [Download ZIP](https://raw.githubusercontent.com/bigtongue5566/live2D-creator/main/examples/Jade-VTS.zip) | [Download ZIP](https://raw.githubusercontent.com/bigtongue5566/live2D-creator/main/examples/Aster-VTS.zip) | [Download ZIP](https://raw.githubusercontent.com/bigtongue5566/live2D-creator/main/examples/Mira-VTS.zip) |
 
-> $vtuber-skill 幫我設計一個原創短髮甜點師，用 Gemini 生圖，做精細版，重點是頭髮和手勢。
+Four original, unofficial designs inspired by the AI personification theme of [ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets). The animation uses the exported models with scripted tracking inputs.
 
-> $vtuber-skill 升級這份 PSD。左右胸前衣片分開做物理回彈，保留既有表情。
+Extract one ZIP and place the character folder directly under `VTube Studio_Data/StreamingAssets/Live2DModels/`. For example, Nami’s model file should be at `Live2DModels/Nami/Nami.model3.json`. Select the character in VTube Studio.
 
-在 ChatGPT 或 Gemini 對話中也可提供 [SKILL.md](skills/vtuber-skill/SKILL.md) 和 [製作手冊](skills/vtuber-skill/references/production.md)，請助手照內容執行。優先使用兩者實際可用的生圖能力。缺少生圖或補畫工具時，助手會詢問替代方案，也能交付提示詞讓你在其他工具產圖後回傳。已有完整素材時可以跳過生圖。
+Use `1`–`7` for expressions, `8` to clear them, `9` to nod, and `0` to shake the head. Expressions clear after four seconds. These sample rigs have 15 meshes each. We checked them with Cubism Core and verified the package contents. Live camera tracking and keyboard input still need testing in VTube Studio.
 
-## 選擇細緻度
+## Install
 
-| 選項 | 適合的需求 |
+1. Download and extract the repository ZIP, or clone the repository.
+2. Copy the entire [skills/live2d-creator](skills/live2d-creator) folder into your agent’s skills directory. Keep the folder name and its contents together.
+3. In Codex, check that the file is at `~/.agents/skills/live2d-creator/SKILL.md` for personal use or `.agents/skills/live2d-creator/SKILL.md` inside a single project. Start a new session and invoke `$live2d-creator`.
+
+## Try a request
+
+> $live2d-creator Build a standard avatar from my illustration. Keep the glasses and the original skin tone.
+
+> $live2d-creator Design an original pastry chef with short hair. Use Gemini to generate the artwork and focus the detailed rig on hair and hand gestures.
+
+> $live2d-creator Upgrade this PSD. Let the left and right sweater panels move independently and keep my existing expressions.
+
+## Choose a detail level
+
+| Level | What moves |
 | --- | --- |
-| 基礎 | 先能眨眼、說話、轉頭與呼吸 |
-| 標準 | 加上分束髮型、身體跟隨、配件與快捷表情 |
-| 精細 | 加強瞳孔、眼神光、口腔、髮尾、手臂關節和衣片物理 |
-| 自訂 | 指定需要升級的部位，沿用已有綁定 |
+| Basic | Blinking, gaze, speech, head turns, and breathing |
+| Standard | Adds separate hair locks, torso movement, accessory physics, and expression hotkeys |
+| Detailed | Adds pupils, catchlights, teeth, tongue, hair tips, arm joints, and clothing physics where applicable |
+| Custom | Choose a starting level and specify which parts to refine or keep |
 
-## 工具與限制
+## Artwork and image generation
 
-- [split.ps1](skills/vtuber-skill/scripts/split.ps1) 使用 PowerShell 7 和 PhotoCraft CLI，按每個角色專屬的多邊形計畫拆 PSD。
-- [Export.java](skills/vtuber-skill/scripts/Export.java) 適用於已測試的 PSD2Live 3.8.3 Windows 版與相容 JDK，產出基礎模型。精細綁定仍需在可編輯工程中完成。
-- [vts.py](skills/vtuber-skill/scripts/vts.py) 只用 Python 3.10+ 標準函式庫，檢查模型引用並打包。它不會驗證攝影機追蹤或物理效果。
-- 需要能存取檔案與執行製作工具的環境才能完成模型。純對話可先完成角色設計、圖片、拆件計畫與操作指引。工具、帳號、金鑰與角色素材均由使用者自行準備。
+If your artwork is complete, skip image generation. For a new design or missing details, the assistant checks whether ChatGPT or Gemini can generate or edit images in your session. If the required tool is unavailable, it asks which alternative you prefer. You can also take a prompt to another image tool and return the result.
 
-操作範例、補畫提示詞、指令與驗收流程見[製作手冊](skills/vtuber-skill/references/production.md)。
+In a regular chat, attach the [skill instructions](skills/live2d-creator/SKILL.md) and [production guide](skills/live2d-creator/references/production.md), both written in Traditional Chinese, and ask the assistant to work in English. A chat can help plan the layers. Exporting a working model requires file access and the relevant production tools.
+
+## Included tools
+
+| Tool | Requirements | Purpose |
+| --- | --- | --- |
+| [split.ps1](skills/live2d-creator/scripts/split.ps1) | PowerShell 7 and PhotoCraft CLI | Split PSD layers using polygons drawn for your character |
+| [Export.java](skills/live2d-creator/scripts/Export.java) | PSD2Live 3.8.3 on Windows and a compatible JDK | Export a base model for further rigging in the editable project |
+| [vts.py](skills/live2d-creator/scripts/vts.py) | Python 3.10+ standard library | Check file references and package the runtime assets as a ZIP |
+
+Bring your own artwork, software, and any required service accounts. Test tracking, hotkeys, and physics in VTube Studio after packaging.
